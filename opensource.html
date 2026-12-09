@@ -13,7 +13,7 @@ no-catalog: true
 <!-- Main Content -->
 <div class="container">
   <div class="row">
-    <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 opensource-container">
+    <div class="col-lg-10 col-lg-offset-1 col-md-12 opensource-container">
       {% assign contrib_list = site.data.contributions.contributions %}
       {% if contrib_list and contrib_list.size > 0 %}
         {% assign project_names = contrib_list | map: "project" | compact | uniq %}

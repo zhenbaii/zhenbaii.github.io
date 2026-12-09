@@ -1208,7 +1208,8 @@ img::-moz-selection {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  margin: 16px 0 24px;
+  max-width: 760px;
+  margin: 16px auto 24px;
 }
 
 .os-stat-card {
@@ -1290,12 +1291,15 @@ img::-moz-selection {
 }
 
 .os-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .os-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   border: 1px solid #eaeaea;
   border-radius: 10px;
   padding: 20px 22px;
@@ -1405,10 +1409,11 @@ a.os-project-badge {
 
 .os-card-title {
   margin: 12px 0 0;
-  font-size: 19px;
+  font-size: 17px;
   line-height: 1.45;
   font-weight: 600;
   color: #333333;
+  word-break: break-word;
   a {
     color: inherit;
     text-decoration: none;
@@ -1421,14 +1426,15 @@ a.os-project-badge {
 }
 
 .os-card-summary {
-  margin: 10px 0 0;
-  font-size: 15px;
-  line-height: 1.7;
+  margin: 10px 0 14px;
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.65;
   color: #555555;
 }
 
 .os-card-footer {
-  margin-top: 14px;
+  margin-top: auto;
   padding-top: 12px;
   border-top: 1px solid #f2f2f2;
   display: flex;
@@ -1490,6 +1496,10 @@ a.os-project-badge {
 }
 
 @media (max-width: 767px) {
+  .os-list {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
   .os-card {
     padding: 16px;
   }
@@ -1500,6 +1510,6 @@ a.os-project-badge {
     font-size: 22px;
   }
   .os-card-title {
-    font-size: 17px;
+    font-size: 16px;
   }
 }
