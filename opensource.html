@@ -17,13 +17,15 @@ no-catalog: true
       {% assign contrib_list = site.data.contributions.contributions %}
       {% if contrib_list and contrib_list.size > 0 %}
         {% assign project_names = contrib_list | map: "project" | compact | uniq %}
-        {% assign canonical_statuses = "merged,reviewing,submitted,closed" | split: "," %}
+        {% assign canonical_statuses = "merged,under-review,submitted,closed" | split: "," %}
         {% assign status_csv = "" %}
         {% assign merged_count = 0 %}
         {% for item in contrib_list %}
-          {% assign item_status = item.status | default: "submitted" | strip | downcase %}
+          {% assign item_status = item.status | default: "submitted" | strip | downcase | replace: " ", "-" | replace: "_", "-" %}
           {% if item_status == "" %}
             {% assign item_status = "submitted" %}
+          {% elsif item_status == "reviewing" %}
+            {% assign item_status = "under-review" %}
           {% endif %}
           {% if item_status == "merged" %}
             {% assign merged_count = merged_count | plus: 1 %}
@@ -70,10 +72,10 @@ no-catalog: true
             {% for cs in canonical_statuses %}
               {% if status_names contains cs %}
                 {% case cs %}
-                  {% when "merged" %}{% assign cs_label = "已合入" %}
-                  {% when "reviewing" %}{% assign cs_label = "评审中" %}
-                  {% when "submitted" %}{% assign cs_label = "已提交" %}
-                  {% when "closed" %}{% assign cs_label = "已关闭" %}
+                  {% when "merged" %}{% assign cs_label = "Merged" %}
+                  {% when "under-review" %}{% assign cs_label = "Under Review" %}
+                  {% when "submitted" %}{% assign cs_label = "Submitted" %}
+                  {% when "closed" %}{% assign cs_label = "Closed" %}
                   {% else %}{% assign cs_label = cs %}
                 {% endcase %}
                 <button type="button" class="os-status-btn" data-status="{{ cs | escape }}" aria-pressed="false">{{ cs_label }}</button>
@@ -91,15 +93,17 @@ no-catalog: true
         <!-- Contribution List -->
         <div class="os-list" id="os-list">
           {% for item in contrib_list %}
-            {% assign status_key = item.status | default: "submitted" | strip | downcase %}
+            {% assign status_key = item.status | default: "submitted" | strip | downcase | replace: " ", "-" | replace: "_", "-" %}
             {% if status_key == "" %}
               {% assign status_key = "submitted" %}
+            {% elsif status_key == "reviewing" %}
+              {% assign status_key = "under-review" %}
             {% endif %}
             {% case status_key %}
-              {% when "merged" %}{% assign status_label = "已合入" %}
-              {% when "reviewing" %}{% assign status_label = "评审中" %}
-              {% when "submitted" %}{% assign status_label = "已提交" %}
-              {% when "closed" %}{% assign status_label = "已关闭" %}
+              {% when "merged" %}{% assign status_label = "Merged" %}
+              {% when "under-review" %}{% assign status_label = "Under Review" %}
+              {% when "submitted" %}{% assign status_label = "Submitted" %}
+              {% when "closed" %}{% assign status_label = "Closed" %}
               {% else %}{% assign status_label = item.status %}
             {% endcase %}
 

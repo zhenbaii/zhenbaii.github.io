@@ -1141,7 +1141,7 @@ img::-moz-selection {
 }
 
 .header-cta-group {
-  margin-top: 26px;
+  margin-top: 32px;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
@@ -1151,17 +1151,17 @@ img::-moz-selection {
 .header-cta-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 22px;
+  gap: 10px;
+  padding: 13px 32px;
   border-radius: 999em;
-  border: 1px solid rgba(255, 255, 255, 0.38);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
   background: rgba(255, 255, 255, 0.14);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   color: #ffffff;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.5px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
   line-height: 1.4;
   text-decoration: none;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
@@ -1190,11 +1190,11 @@ img::-moz-selection {
 
 @media (max-width: 767px) {
   .header-cta-group {
-    margin-top: 20px;
+    margin-top: 24px;
   }
   .header-cta-btn {
-    padding: 8px 18px;
-    font-size: 13px;
+    padding: 11px 24px;
+    font-size: 15px;
   }
 }
 
@@ -1382,7 +1382,8 @@ a.os-project-badge {
     color: #1a7f37;
     background: rgba(26, 127, 55, 0.1);
   }
-  &.is-reviewing {
+  &.is-reviewing,
+  &.is-under-review {
     color: #b45309;
     background: rgba(180, 83, 9, 0.1);
   }

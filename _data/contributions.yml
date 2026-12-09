@@ -2,13 +2,13 @@
 # 页面 /opensource/ 会自动读取此处 `contributions` 列表并生成统计卡片、筛选标签与贡献条目。
 #
 # 支持字段说明：
-#   project    : [必填] 所属开源项目名称（用于展示徽章与项目筛选，如 QEMU、Linux）
+#   project    : [必填] 所属开源项目名称（用于展示徽章与项目筛选，如 QEMU、Zephyr、Linux）
 #   repo       : [选填] 项目仓库主页 URL（点击项目徽章可跳转）
 #   title      : [必填] 贡献标题（Patch / PR 标题或简要概括）
-#   ref        : [选填] 编号或标识（如 "PR #123"、"Patch v1"、"Commit abc1234"）
+#   ref        : [选填] 编号或标识（如 "PR #123"、"PATCH v1"、"Commit abc1234"）
 #   url        : [选填] Patch / PR / 邮件列表归档链接（填写后标题可点击并显示跳转按钮）
 #   date       : [选填] 日期（推荐 YYYY-MM-DD 格式）
-#   status     : [选填] 状态，支持 merged（已合入）| reviewing（评审中）| submitted（已提交）| closed（已关闭），默认 submitted
+#   status     : [选填] 状态，支持 merged（Merged）| under-review（Under Review，兼容 reviewing）| submitted（Submitted）| closed（Closed），默认 submitted
 #   type       : [选填] 贡献类型标签（如 Fix、Feature、Docs、Refactor、Perf）
 #   summary    : [选填] 一两句话说明问题背景、改动内容或收获
 #   post       : [选填] 关联的站内博文（支持填写 _posts 文件名不含 .md，如 "2026-11-17-riscv-zve32x-gvec"，也支持直接填站内路径或完整 URL）
@@ -16,6 +16,75 @@
 #   tags       : [选填] 技术关键词标签列表（如 [RISC-V, RVV, TCG]）
 
 contributions:
+  - project: QEMU
+    repo: "https://gitlab.com/qemu-project/qemu"
+    title: "target/riscv: add RVTSO memory ordering for floating-point memory accesses"
+    ref: "PATCH v1"
+    url: "https://lists.nongnu.org/archive/html/qemu-devel/2026-12/msg01442.html"
+    date: "2026-12-05"
+    status: under-review
+    type: Fix
+    summary: "为 RISC-V 浮点访存指令（flw/fsw、fld/fsd、flh/fsh）补充 Ztso（RVTSO）扩展要求的内存序屏障，保障弱内存序宿主机上的访存语义。"
+    post: ""
+    post_title: ""
+    tags:
+      - RISC-V
+      - TCG
+      - RVTSO
+      - Ztso
+
+  - project: QEMU
+    repo: "https://gitlab.com/qemu-project/qemu"
+    title: "target/riscv: fix release ordering in Zalasr gen_load_acquire"
+    ref: "PATCH v1"
+    url: "https://lists.nongnu.org/archive/html/qemu-devel/2026-12/msg01439.html"
+    date: "2026-12-05"
+    status: under-review
+    type: Fix
+    summary: "修复 Zalasr 扩展中 .aqrl 加载指令（lb/lh/lw/ld.aqrl）在 gen_load_acquire 中缺少前置 release 内存屏障的问题，满足 RVWMO Rule 6 的序约束。"
+    post: ""
+    post_title: ""
+    tags:
+      - RISC-V
+      - TCG
+      - Zalasr
+      - Memory Ordering
+
+  - project: QEMU
+    repo: "https://gitlab.com/qemu-project/qemu"
+    title: "target/riscv: Use GVEC for vmadd.vv, vnmsub.vv, vmacc.vv and vnmsac.vv"
+    ref: "PATCH 0/3"
+    url: "https://lists.nongnu.org/archive/html/qemu-devel/2026-12/msg00861.html"
+    date: "2026-12-03"
+    status: under-review
+    type: Perf
+    summary: "引入三操作数整数向量 helper 生成宏 GEN_VEC_OPIVV3，并为 RVV 向量乘加/乘减指令（vmadd.vv、vnmsub.vv、vmacc.vv、vnmsac.vv）增加 GVEC 内联展开支持（3 个补丁系列）。"
+    post: ""
+    post_title: ""
+    tags:
+      - RISC-V
+      - RVV
+      - TCG
+      - GVEC
+
+  - project: Zephyr
+    repo: "https://github.com/zephyrproject-rtos/zephyr"
+    title: "soc: allwinner: t153: Add Cortex-A7 single-core support"
+    ref: "PR #127471"
+    url: "https://github.com/zephyrproject-rtos/zephyr/pull/127471"
+    date: "2026-11-28"
+    status: under-review
+    type: Feature
+    summary: "为 Allwinner T153 SoC 新增 Cortex-A7 单核支持与 luckfox_lume/t153/a7 开发板目标，涵盖 GICv2、ARM 架构定时器、ARMv7-A MMU/Cache（VBAR 异常向量重映射）及 UART0 串口控制台。"
+    post: ""
+    post_title: ""
+    tags:
+      - Zephyr
+      - ARM
+      - Cortex-A7
+      - Allwinner T153
+      - Luckfox Lume
+
   - project: Zephyr
     repo: "https://github.com/zephyrproject-rtos/zephyr"
     title: "soc: allwinner: add T153 E907 and Luckfox Lume support"
@@ -34,14 +103,82 @@ contributions:
       - E907
       - Luckfox Lume
 
+  - project: QEMU
+    repo: "https://gitlab.com/qemu-project/qemu"
+    title: "target/riscv: add RVTSO memory ordering for vector memory accesses"
+    ref: "PATCH v1 → v2"
+    url: "https://lists.nongnu.org/archive/html/qemu-devel/2026-11/msg04714.html"
+    date: "2026-11-21"
+    status: under-review
+    type: Fix
+    summary: "为 RISC-V 向量访存路径（v1 覆盖 ldst_stride_trans，v2 扩展至 ldst_index_trans、ldff_trans 与 ldst_whole_trans）补充 Ztso（RVTSO）内存序屏障；v2 已获维护者 Reviewed-by。"
+    post: ""
+    post_title: ""
+    tags:
+      - RISC-V
+      - RVV
+      - TCG
+      - RVTSO
+
+  - project: QEMU
+    repo: "https://gitlab.com/qemu-project/qemu"
+    title: "target/riscv: weaker memory ordering for guest FENCE instructions"
+    ref: "PATCH v1 → v2"
+    url: "https://lists.nongnu.org/archive/html/qemu-devel/2026-11/msg04503.html"
+    date: "2026-11-20"
+    status: under-review
+    type: Perf
+    summary: "按 RISC-V FENCE 指令的 pred/succ 标志精细映射到对应的 TCG 内存屏障（TCG_MO_*），避免一律使用全屏障带来的额外性能开销；v2 已获维护者 Reviewed-by。"
+    post: ""
+    post_title: ""
+    tags:
+      - RISC-V
+      - TCG
+      - FENCE
+      - Memory Ordering
+
+  - project: QEMU
+    repo: "https://gitlab.com/qemu-project/qemu"
+    title: "target/riscv: Use gen_goto_tb() for vsetivli exits"
+    ref: "PATCH · next"
+    url: "https://lists.nongnu.org/archive/html/qemu-devel/2026-11/msg02123.html"
+    date: "2026-11-10"
+    status: merged
+    type: Perf
+    summary: "利用 vsetivli 立即数 AVL 与 vtype 确定后继 TB 翻译状态的特性，将退出路径由 lookup_and_goto_ptr() 改为 gen_goto_tb() 实现直接 TB 链接；已获 4 位审阅者 Reviewed-by 并由 Alistair Francis 合入 riscv-to-apply.next。"
+    post: ""
+    post_title: ""
+    tags:
+      - RISC-V
+      - RVV
+      - TCG
+      - TB Linking
+
+  - project: QEMU
+    repo: "https://gitlab.com/qemu-project/qemu"
+    title: "target/riscv: use gen_goto_tb for vsetvli"
+    ref: "PATCH v1 → v3"
+    url: "https://lists.nongnu.org/archive/html/qemu-devel/2026-11/msg00879.html"
+    date: "2026-11-04"
+    status: under-review
+    type: Perf
+    summary: "利用 vsetvli 立即数 vtype 确定后继状态的特性，按 VL 是否等于 VLMAX 拆分 gen_goto_tb() 跳转槽位实现直接 TB 链接，大幅降低 lookup_and_goto_ptr 开销；v3 已获维护者 Reviewed-by。"
+    post: ""
+    post_title: ""
+    tags:
+      - RISC-V
+      - RVV
+      - TCG
+      - TB Linking
+
 # 后续新增条目可参考以下模板：
 #  - project: QEMU
 #    repo: "https://gitlab.com/qemu-project/qemu"
 #    title: "Patch 标题"
-#    ref: "Patch v1"
-#    url: "https://lore.kernel.org/..."
-#    date: "2026-11-17"
-#    status: reviewing
+#    ref: "PATCH v1"
+#    url: "https://lists.nongnu.org/archive/html/qemu-devel/..."
+#    date: "2026-12-01"
+#    status: under-review
 #    type: Fix
 #    summary: "简要说明改动背景与内容。"
 #    post: "2026-11-17-riscv-zve32x-gvec"
