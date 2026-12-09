@@ -16,6 +16,9 @@
         width: 100%;
         height: 100%;
         position: absolute;
+        top: 0;
+        left: 0;
+        pointer-events: none;
         background: rgba(0,0,0, {{ page.header-mask }});
     }
     {% endif %}
@@ -106,6 +109,17 @@
         {% endif %}
           <h1>{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}</h1>
           <span class="subheading">{{ page.description }}</span>
+          {% if page.header-cta %}
+          <div class="header-cta-group">
+            {% for cta in page.header-cta %}
+            <a class="header-cta-btn" href="{{ cta.url | prepend: site.baseurl }}">
+              {% if cta.icon %}<i class="fa {{ cta.icon }}" aria-hidden="true"></i>{% endif %}
+              <span>{{ cta.label }}</span>
+              <span class="header-cta-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            {% endfor %}
+          </div>
+          {% endif %}
         </div>
       </div>
     </div>

@@ -1,0 +1,280 @@
+---
+title: Open Source
+layout: default
+description: "「向开源世界提交的补丁与代码」"
+header-img: "img/post-bg-unix-linux.jpg"
+header-mask: 0.35
+no-catalog: true
+---
+
+<!-- Page Header -->
+{% include intro-header.html type='page' short=true %}
+
+<!-- Main Content -->
+<div class="container">
+  <div class="row">
+    <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 opensource-container">
+      {% assign contrib_list = site.data.contributions.contributions %}
+      {% if contrib_list and contrib_list.size > 0 %}
+        {% assign project_names = contrib_list | map: "project" | compact | uniq %}
+        {% assign canonical_statuses = "merged,reviewing,submitted,closed" | split: "," %}
+        {% assign status_csv = "" %}
+        {% assign merged_count = 0 %}
+        {% for item in contrib_list %}
+          {% assign item_status = item.status | default: "submitted" | strip | downcase %}
+          {% if item_status == "" %}
+            {% assign item_status = "submitted" %}
+          {% endif %}
+          {% if item_status == "merged" %}
+            {% assign merged_count = merged_count | plus: 1 %}
+          {% endif %}
+          {% if status_csv == "" %}
+            {% assign status_csv = item_status %}
+          {% else %}
+            {% assign status_csv = status_csv | append: "," | append: item_status %}
+          {% endif %}
+        {% endfor %}
+        {% assign status_names = status_csv | split: "," | uniq %}
+
+        <!-- Overview Stats -->
+        <div class="os-stats">
+          <div class="os-stat-card">
+            <div class="os-stat-num">{{ contrib_list.size }}</div>
+            <div class="os-stat-label">贡献总数</div>
+          </div>
+          <div class="os-stat-card">
+            <div class="os-stat-num">{{ merged_count }}</div>
+            <div class="os-stat-label">已合入</div>
+          </div>
+          <div class="os-stat-card">
+            <div class="os-stat-num">{{ project_names.size }}</div>
+            <div class="os-stat-label">参与项目</div>
+          </div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="os-filter-bar">
+          <div class="os-filter-group" role="group" aria-label="按项目筛选">
+            <button type="button" class="os-filter-btn active" data-project="" aria-pressed="true">全部<sup>{{ contrib_list.size }}</sup></button>
+            {% for proj in project_names %}
+              {% if proj != "" %}
+                {% assign proj_items = contrib_list | where: "project", proj %}
+                <button type="button" class="os-filter-btn" data-project="{{ proj | escape }}" aria-pressed="false">{{ proj }}<sup>{{ proj_items.size }}</sup></button>
+              {% endif %}
+            {% endfor %}
+          </div>
+
+          {% if status_names.size > 1 %}
+          <div class="os-status-filter" role="group" aria-label="按状态筛选">
+            <button type="button" class="os-status-btn active" data-status="" aria-pressed="true">全部状态</button>
+            {% for cs in canonical_statuses %}
+              {% if status_names contains cs %}
+                {% case cs %}
+                  {% when "merged" %}{% assign cs_label = "已合入" %}
+                  {% when "reviewing" %}{% assign cs_label = "评审中" %}
+                  {% when "submitted" %}{% assign cs_label = "已提交" %}
+                  {% when "closed" %}{% assign cs_label = "已关闭" %}
+                  {% else %}{% assign cs_label = cs %}
+                {% endcase %}
+                <button type="button" class="os-status-btn" data-status="{{ cs | escape }}" aria-pressed="false">{{ cs_label }}</button>
+              {% endif %}
+            {% endfor %}
+            {% for st in status_names %}
+              {% unless canonical_statuses contains st %}
+                <button type="button" class="os-status-btn" data-status="{{ st | escape }}" aria-pressed="false">{{ st }}</button>
+              {% endunless %}
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Contribution List -->
+        <div class="os-list" id="os-list">
+          {% for item in contrib_list %}
+            {% assign status_key = item.status | default: "submitted" | strip | downcase %}
+            {% if status_key == "" %}
+              {% assign status_key = "submitted" %}
+            {% endif %}
+            {% case status_key %}
+              {% when "merged" %}{% assign status_label = "已合入" %}
+              {% when "reviewing" %}{% assign status_label = "评审中" %}
+              {% when "submitted" %}{% assign status_label = "已提交" %}
+              {% when "closed" %}{% assign status_label = "已关闭" %}
+              {% else %}{% assign status_label = item.status %}
+            {% endcase %}
+
+            {% assign post_ref = item.post | default: "" | strip %}
+            {% assign post_href = "" %}
+            {% assign post_label = item.post_title | default: "" | strip %}
+            {% if post_ref != "" %}
+              {% assign post_prefix = post_ref | slice: 0, 1 %}
+              {% if post_prefix == "/" %}
+                {% assign post_href = post_ref | prepend: site.baseurl %}
+              {% elsif post_ref contains "://" %}
+                {% assign post_href = post_ref %}
+              {% else %}
+                {% assign post_stem = post_ref | remove: ".md" %}
+                {% assign post_slash_md = "/" | append: post_stem | append: ".md" %}
+                {% assign post_rel_path = "_posts/" | append: post_stem | append: ".md" %}
+                {% for p in site.posts %}
+                  {% if p.relative_path == post_rel_path or p.path contains post_slash_md or p.slug == post_stem %}
+                    {% assign post_href = p.url | prepend: site.baseurl %}
+                    {% if post_label == "" %}
+                      {% assign post_label = p.title %}
+                    {% endif %}
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+              {% endif %}
+            {% endif %}
+
+            {% assign item_repo = item.repo | default: "" | strip %}
+            {% assign item_ref = item.ref | default: "" | strip %}
+            {% assign item_type = item.type | default: "" | strip %}
+            {% assign item_url = item.url | default: "" | strip %}
+            {% assign item_date = item.date | default: "" | strip %}
+            {% assign item_summary = item.summary | default: "" | strip %}
+
+            <article class="os-card" data-project="{{ item.project | escape }}" data-status="{{ status_key | escape }}">
+              <div class="os-card-header">
+                <div class="os-card-meta-left">
+                  {% if item_repo != "" %}
+                    <a class="os-project-badge" href="{{ item_repo }}" target="_blank" rel="noopener noreferrer">{{ item.project }}</a>
+                  {% else %}
+                    <span class="os-project-badge">{{ item.project }}</span>
+                  {% endif %}
+                  {% if item_ref != "" %}
+                    <span class="os-ref-badge">{{ item_ref }}</span>
+                  {% endif %}
+                  {% if item_type != "" %}
+                    <span class="os-type-badge">{{ item_type }}</span>
+                  {% endif %}
+                </div>
+                <div class="os-card-meta-right">
+                  <span class="os-status-badge is-{{ status_key | escape }}">{{ status_label }}</span>
+                  {% if item_date != "" %}
+                    <time class="os-date">{{ item_date }}</time>
+                  {% endif %}
+                </div>
+              </div>
+
+              <h3 class="os-card-title">
+                {% if item_url != "" %}
+                  <a href="{{ item_url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
+                {% else %}
+                  {{ item.title }}
+                {% endif %}
+              </h3>
+
+              {% if item_summary != "" %}
+                <p class="os-card-summary">{{ item_summary }}</p>
+              {% endif %}
+
+              {% assign has_tags = false %}
+              {% if item.tags and item.tags.size > 0 %}
+                {% assign has_tags = true %}
+              {% endif %}
+              {% if has_tags or item_url != "" or post_href != "" %}
+              <div class="os-card-footer">
+                <div class="os-tags">
+                  {% if has_tags %}
+                    {% for tag in item.tags %}
+                      <span class="os-tag">{{ tag }}</span>
+                    {% endfor %}
+                  {% endif %}
+                </div>
+                <div class="os-links">
+                  {% if item_url != "" %}
+                    <a class="os-link-btn" href="{{ item_url }}" target="_blank" rel="noopener noreferrer">
+                      <i class="fa fa-external-link" aria-hidden="true"></i> 查看 PR / Patch
+                    </a>
+                  {% endif %}
+                  {% if post_href != "" %}
+                    <a class="os-link-btn os-link-post" href="{{ post_href }}">
+                      <i class="fa fa-file-text-o" aria-hidden="true"></i> {{ post_label | default: "相关文章" }}
+                    </a>
+                  {% endif %}
+                </div>
+              </div>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
+
+        <div class="os-empty" id="os-filter-empty" style="display: none;">暂无符合筛选条件的开源贡献记录</div>
+      {% else %}
+        <div class="os-empty">暂无开源贡献记录，可在 <code>_data/contributions.yml</code> 中添加。</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var projectBtns = document.querySelectorAll('.os-filter-btn');
+  var statusBtns = document.querySelectorAll('.os-status-btn');
+  var cards = document.querySelectorAll('.os-card');
+  var emptyEl = document.getElementById('os-filter-empty');
+
+  if (!cards.length) return;
+
+  var activeProject = '';
+  var activeStatus = '';
+
+  function applyFilter() {
+    var visibleCount = 0;
+
+    projectBtns.forEach(function (btn) {
+      var matched = (btn.getAttribute('data-project') || '') === activeProject;
+      btn.classList.toggle('active', matched);
+      btn.setAttribute('aria-pressed', matched ? 'true' : 'false');
+    });
+
+    statusBtns.forEach(function (btn) {
+      var matched = (btn.getAttribute('data-status') || '') === activeStatus;
+      btn.classList.toggle('active', matched);
+      btn.setAttribute('aria-pressed', matched ? 'true' : 'false');
+    });
+
+    cards.forEach(function (card) {
+      var proj = card.getAttribute('data-project') || '';
+      var status = card.getAttribute('data-status') || '';
+      var show = (!activeProject || proj === activeProject) && (!activeStatus || status === activeStatus);
+      card.style.display = show ? '' : 'none';
+      if (show) visibleCount++;
+    });
+
+    if (emptyEl) {
+      emptyEl.style.display = visibleCount === 0 ? '' : 'none';
+    }
+  }
+
+  projectBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeProject = this.getAttribute('data-project') || '';
+      applyFilter();
+    });
+  });
+
+  statusBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeStatus = this.getAttribute('data-status') || '';
+      applyFilter();
+    });
+  });
+
+  if (window.URLSearchParams) {
+    var params = new URLSearchParams(window.location.search);
+    var initProject = params.get('project');
+    if (initProject) {
+      for (var i = 0; i < projectBtns.length; i++) {
+        if ((projectBtns[i].getAttribute('data-project') || '') === initProject) {
+          activeProject = initProject;
+          break;
+        }
+      }
+      applyFilter();
+    }
+  }
+})();
+</script>
