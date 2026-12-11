@@ -58,7 +58,7 @@ contributions:
     date: "2026-12-03"
     status: under-review
     type: Perf
-    summary: "引入三操作数整数向量 helper 生成宏 GEN_VEC_OPIVV3，并为 RVV 向量乘加/乘减指令（vmadd.vv、vnmsub.vv、vmacc.vv、vnmsac.vv）增加 GVEC 内联展开支持（3 个补丁系列）。"
+    summary: "引入三操作数整数向量 helper 生成宏 GEN_VEC_OPIVV3，并为 RVV 向量乘加/乘减指令（vmadd.vv、vnmsub.vv、vmacc.vv、vnmsac.vv）增加 GVEC 内联展开支持（3 个补丁系列）；其中 GEN_VEC_OPIVV3 宏补丁已获 Daniel Henrique Barboza 的 Reviewed-by，系列仍在审查中。"
     post: ""
     post_title: ""
     tags:
