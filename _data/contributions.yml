@@ -18,6 +18,23 @@
 contributions:
   - project: QEMU
     repo: "https://gitlab.com/qemu-project/qemu"
+    title: "target/riscv: use gen_goto_tb for vsetvli"
+    ref: "PATCH v1 → v3 · next"
+    url: "https://www.mail-archive.com/qemu-devel@nongnu.org/msg1250475.html"
+    date: "2026-12-16"
+    status: merged
+    type: Perf
+    summary: "利用 vsetvli 的立即数 vtype，按 VL 是否等于 VLMAX 选择 gen_goto_tb() 跳转槽位，直接链接后继 TB，减少运行时查表开销。v3 获得 Daniel Henrique Barboza 的 Reviewed-by，Alistair Francis 已将其收入 riscv-to-apply.next。"
+    post: ""
+    post_title: ""
+    tags:
+      - RISC-V
+      - RVV
+      - TCG
+      - TB Linking
+
+  - project: QEMU
+    repo: "https://gitlab.com/qemu-project/qemu"
     title: "target/riscv: add RVTSO memory ordering for floating-point memory accesses"
     ref: "PATCH v1"
     url: "https://lists.nongnu.org/archive/html/qemu-devel/2026-12/msg01442.html"
@@ -146,23 +163,6 @@ contributions:
     status: merged
     type: Perf
     summary: "利用 vsetivli 立即数 AVL 与 vtype 确定后继 TB 翻译状态的特性，将退出路径由 lookup_and_goto_ptr() 改为 gen_goto_tb() 实现直接 TB 链接；已获 4 位审阅者 Reviewed-by 并由 Alistair Francis 合入 riscv-to-apply.next。"
-    post: ""
-    post_title: ""
-    tags:
-      - RISC-V
-      - RVV
-      - TCG
-      - TB Linking
-
-  - project: QEMU
-    repo: "https://gitlab.com/qemu-project/qemu"
-    title: "target/riscv: use gen_goto_tb for vsetvli"
-    ref: "PATCH v1 → v3"
-    url: "https://lists.nongnu.org/archive/html/qemu-devel/2026-11/msg00879.html"
-    date: "2026-11-04"
-    status: under-review
-    type: Perf
-    summary: "利用 vsetvli 立即数 vtype 确定后继状态的特性，按 VL 是否等于 VLMAX 拆分 gen_goto_tb() 跳转槽位实现直接 TB 链接，大幅降低 lookup_and_goto_ptr 开销；v3 已获维护者 Reviewed-by。"
     post: ""
     post_title: ""
     tags:
