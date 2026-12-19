@@ -18,32 +18,15 @@
 contributions:
   - project: QEMU
     repo: "https://gitlab.com/qemu-project/qemu"
-    title: "target/riscv: use gen_goto_tb for vsetvli"
-    ref: "PATCH v1 → v3 · next"
-    url: "https://www.mail-archive.com/qemu-devel@nongnu.org/msg1250475.html"
-    date: "2026-12-16"
-    status: merged
-    type: Perf
-    summary: "利用 vsetvli 的立即数 vtype，按 VL 是否等于 VLMAX 选择 gen_goto_tb() 跳转槽位，直接链接后继 TB，减少运行时查表开销。v3 获得 Daniel Henrique Barboza 的 Reviewed-by，Alistair Francis 已将其收入 riscv-to-apply.next。"
-    post: ""
-    post_title: ""
-    tags:
-      - RISC-V
-      - RVV
-      - TCG
-      - TB Linking
-
-  - project: QEMU
-    repo: "https://gitlab.com/qemu-project/qemu"
     title: "target/riscv: add RVTSO memory ordering for floating-point memory accesses"
-    ref: "PATCH v1"
-    url: "https://lists.nongnu.org/archive/html/qemu-devel/2026-12/msg01442.html"
-    date: "2026-12-05"
+    ref: "PATCH 1/5"
+    url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04479.html"
+    date: "2026-12-19"
     status: under-review
     type: Fix
-    summary: "为 RISC-V 浮点访存指令（flw/fsw、fld/fsd、flh/fsh）补充 Ztso（RVTSO）扩展要求的内存序屏障，保障弱内存序宿主机上的访存语义。"
-    post: ""
-    post_title: ""
+    summary: "为 RISC-V 浮点加载和存储指令补齐 Ztso 要求的内存屏障。在 RK3576 上运行 20 万次浮点访存 MP 测试，修复前观察到 98,502 次非法结果，修复后为 0 次。已获 Chao Liu 的 Reviewed-by。"
+    post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04482.html"
+    post_title: "4/5 · Ztso 测试"
     tags:
       - RISC-V
       - TCG
@@ -52,20 +35,87 @@ contributions:
 
   - project: QEMU
     repo: "https://gitlab.com/qemu-project/qemu"
-    title: "target/riscv: fix release ordering in Zalasr gen_load_acquire"
-    ref: "PATCH v1"
-    url: "https://lists.nongnu.org/archive/html/qemu-devel/2026-12/msg01439.html"
-    date: "2026-12-05"
+    title: "target/riscv: add RVTSO memory ordering for vector memory accesses"
+    ref: "PATCH 2/5"
+    url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04480.html"
+    date: "2026-12-19"
     status: under-review
     type: Fix
-    summary: "修复 Zalasr 扩展中 .aqrl 加载指令（lb/lh/lw/ld.aqrl）在 gen_load_acquire 中缺少前置 release 内存屏障的问题，满足 RVWMO Rule 6 的序约束。"
-    post: ""
-    post_title: ""
+    summary: "为 RVV 跨步访存、索引访存、首次故障加载和整寄存器访存补齐 Ztso 内存屏障。在 RK3576 上运行 20 万次整寄存器访存 MP 测试，非法结果从 87,566 次降至 0 次。已获 Daniel Henrique Barboza 的 Reviewed-by。"
+    post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04482.html"
+    post_title: "4/5 · Ztso 测试"
+    tags:
+      - RISC-V
+      - RVV
+      - TCG
+      - RVTSO
+
+  - project: QEMU
+    repo: "https://gitlab.com/qemu-project/qemu"
+    title: "target/riscv: fix release ordering in Zalasr gen_load_acquire"
+    ref: "PATCH 3/5"
+    url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04481.html"
+    date: "2026-12-19"
+    status: under-review
+    type: Fix
+    summary: "在 Zalasr 的 .aqrl 加载前补上 release 屏障，并将 .aq 和 .aqrl 加载后的屏障收窄到 acquire 所需的范围。在 RK3576 上各运行 100 万次 SB 和 MP 测试，修复后均未观察到非法结果。"
+    post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04483.html"
+    post_title: "5/5 · Zalasr 测试"
     tags:
       - RISC-V
       - TCG
       - Zalasr
       - Memory Ordering
+
+  - project: Zephyr
+    repo: "https://github.com/zephyrproject-rtos/zephyr"
+    title: "MAINTAINERS: add zhenbaii as collaborator for Allwinner Platforms"
+    ref: "PR #128462"
+    url: "https://github.com/zephyrproject-rtos/zephyr/pull/128462"
+    date: "2026-12-17"
+    status: merged
+    type: Maintenance
+    summary: "成为 Zephyr Allwinner Platforms 协作者（Collaborator），参与全志平台的补丁评审和维护工作。"
+    post: ""
+    post_title: ""
+    tags:
+      - Zephyr
+      - Allwinner
+      - Code Review
+
+  - project: QEMU
+    repo: "https://gitlab.com/qemu-project/qemu"
+    title: "target/riscv: fix TB chaining after clearing vstart"
+    ref: "PATCH v1"
+    url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg03752.html"
+    date: "2026-12-17"
+    status: under-review
+    type: "Fix"
+    summary: "分别记录 vstart 是否为零和 VL 是否达到 VLMAX，避免清零 vstart 后直接跳到为不同向量长度翻译的代码块。补丁包含 RVV 回归测试，已获 Daniel Henrique Barboza 的 Reviewed-by。"
+    post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04270.html"
+    post_title: "评审回信"
+    tags:
+      - RISC-V
+      - RVV
+      - TCG
+      - TB Linking
+
+  - project: QEMU
+    repo: "https://gitlab.com/qemu-project/qemu"
+    title: "target/riscv: use gen_goto_tb for vsetvli"
+    ref: "PATCH v1 → v3 · next"
+    url: "https://www.mail-archive.com/qemu-devel@nongnu.org/msg1250475.html"
+    date: "2026-12-16"
+    status: merged
+    type: Perf
+    summary: "利用 vsetvli 的立即数 vtype，按 VL 是否等于 VLMAX 选择直接跳转槽位，减少后继 TB 的查找开销。Alistair Francis 已将 v3 收入 riscv-to-apply.next。Daniel Henrique Barboza 和 Chao Liu 均在邮件列表给出了 Reviewed-by。"
+    post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg03369.html"
+    post_title: "Chao Liu 的评审"
+    tags:
+      - RISC-V
+      - RVV
+      - TCG
+      - TB Linking
 
   - project: QEMU
     repo: "https://gitlab.com/qemu-project/qemu"
@@ -75,7 +125,7 @@ contributions:
     date: "2026-12-03"
     status: under-review
     type: Perf
-    summary: "引入三操作数整数向量 helper 生成宏 GEN_VEC_OPIVV3，并为 RVV 向量乘加/乘减指令（vmadd.vv、vnmsub.vv、vmacc.vv、vnmsac.vv）增加 GVEC 内联展开支持（3 个补丁系列）；其中 GEN_VEC_OPIVV3 宏补丁已获 Daniel Henrique Barboza 的 Reviewed-by，系列仍在审查中。"
+    summary: "引入三操作数整数向量辅助宏 GEN_VEC_OPIVV3，用 GVEC 内联展开 vmadd.vv、vnmsub.vv、vmacc.vv 和 vnmsac.vv。三个补丁均已获得 Daniel Henrique Barboza 的 Reviewed-by。"
     post: ""
     post_title: ""
     tags:
@@ -102,6 +152,23 @@ contributions:
       - Allwinner T153
       - Luckfox Lume
 
+  - project: QEMU
+    repo: "https://gitlab.com/qemu-project/qemu"
+    title: "target/riscv: weaker memory ordering for guest FENCE instructions"
+    ref: "PATCH v1 → v2"
+    url: "https://lists.gnu.org/archive/html/qemu-devel/2026-11/msg05440.html"
+    date: "2026-11-25"
+    status: under-review
+    type: Perf
+    summary: "按 RISC-V FENCE 的 pred 和 succ 位选择 TCG 内存屏障，避免始终使用全屏障的额外开销。v2 已获 Daniel Henrique Barboza 的 Reviewed-by。"
+    post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg01112.html"
+    post_title: "评审回信"
+    tags:
+      - RISC-V
+      - TCG
+      - FENCE
+      - Memory Ordering
+
   - project: Zephyr
     repo: "https://github.com/zephyrproject-rtos/zephyr"
     title: "soc: allwinner: add T153 E907 and Luckfox Lume support"
@@ -119,40 +186,6 @@ contributions:
       - Allwinner T153
       - E907
       - Luckfox Lume
-
-  - project: QEMU
-    repo: "https://gitlab.com/qemu-project/qemu"
-    title: "target/riscv: add RVTSO memory ordering for vector memory accesses"
-    ref: "PATCH v1 → v2"
-    url: "https://lists.nongnu.org/archive/html/qemu-devel/2026-11/msg04714.html"
-    date: "2026-11-21"
-    status: under-review
-    type: Fix
-    summary: "为 RISC-V 向量访存路径（v1 覆盖 ldst_stride_trans，v2 扩展至 ldst_index_trans、ldff_trans 与 ldst_whole_trans）补充 Ztso（RVTSO）内存序屏障；v2 已获维护者 Reviewed-by。"
-    post: ""
-    post_title: ""
-    tags:
-      - RISC-V
-      - RVV
-      - TCG
-      - RVTSO
-
-  - project: QEMU
-    repo: "https://gitlab.com/qemu-project/qemu"
-    title: "target/riscv: weaker memory ordering for guest FENCE instructions"
-    ref: "PATCH v1 → v2"
-    url: "https://lists.nongnu.org/archive/html/qemu-devel/2026-11/msg04503.html"
-    date: "2026-11-20"
-    status: under-review
-    type: Perf
-    summary: "按 RISC-V FENCE 指令的 pred/succ 标志精细映射到对应的 TCG 内存屏障（TCG_MO_*），避免一律使用全屏障带来的额外性能开销；v2 已获维护者 Reviewed-by。"
-    post: ""
-    post_title: ""
-    tags:
-      - RISC-V
-      - TCG
-      - FENCE
-      - Memory Ordering
 
   - project: QEMU
     repo: "https://gitlab.com/qemu-project/qemu"
