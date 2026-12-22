@@ -18,13 +18,82 @@
 contributions:
   - project: QEMU
     repo: "https://gitlab.com/qemu-project/qemu"
+    title: "target/riscv: Use gen_goto_tb() for vsetivli exits"
+    ref: "PULL 02/91 · next"
+    url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04860.html"
+    date: "2026-12-22"
+    status: merged
+    type: Perf
+    summary: "利用 vsetivli 的立即数 AVL 和 vtype 确定后继翻译块的状态，用 gen_goto_tb() 直接链接后继块，避免重复查表。补丁获 4 位审阅者的 Reviewed-by，已随 RISC-V PULL 提交，等待主线合入。"
+    post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04873.html"
+    post_title: "RISC-V PULL"
+    tags:
+      - RISC-V
+      - RVV
+      - TCG
+      - TB Linking
+
+  - project: QEMU
+    repo: "https://gitlab.com/qemu-project/qemu"
+    title: "target/riscv: use gen_goto_tb for vsetvli"
+    ref: "PULL 76/91 · next"
+    url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04926.html"
+    date: "2026-12-22"
+    status: merged
+    type: Perf
+    summary: "按 VL 是否等于 VLMAX 为 vsetvli 选择直接跳转槽位，减少后继翻译块的查找开销。v3 获 Daniel Henrique Barboza 和 Chao Liu 的 Reviewed-by，已随 RISC-V PULL 提交，等待主线合入。"
+    post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg03369.html"
+    post_title: "Chao Liu 的评审"
+    tags:
+      - RISC-V
+      - RVV
+      - TCG
+      - TB Linking
+
+  - project: Zephyr
+    repo: "https://github.com/zephyrproject-rtos/zephyr"
+    title: "soc: allwinner: t153: Add Cortex-A7 single-core support"
+    ref: "PR #127471"
+    url: "https://github.com/zephyrproject-rtos/zephyr/pull/127471"
+    date: "2026-12-21"
+    status: merged
+    type: Feature
+    summary: "为 Allwinner T153 SoC 新增 Cortex-A7 单核支持与 luckfox_lume/t153/a7 开发板目标，涵盖 GICv2、ARM 架构定时器、ARMv7-A MMU/Cache（VBAR 异常向量重映射）及 UART0 串口控制台。"
+    post: "https://github.com/zephyrproject-rtos/zephyr/commit/3567b0ae391e2ea585da6ecf1b81654baa7a9a8e"
+    post_title: "合入提交"
+    tags:
+      - Zephyr
+      - ARM
+      - Cortex-A7
+      - Allwinner T153
+      - Luckfox Lume
+
+  - project: QEMU
+    repo: "https://gitlab.com/qemu-project/qemu"
+    title: "target/riscv: Fix five Bitmanip operations at XLEN=32"
+    ref: "PATCH v1"
+    url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04501.html"
+    date: "2026-12-19"
+    status: under-review
+    type: Fix
+    summary: "修复 64 位 QEMU 目标在运行时 XLEN 为 32 时，clmulh、clmulr、pack、xperm4 和 xperm8 误用 64 位运算宽度导致的结果错误。已获 Daniel Henrique Barboza 的 Reviewed-by。"
+    post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04800.html"
+    post_title: "评审回信"
+    tags:
+      - RISC-V
+      - TCG
+      - Bitmanip
+      - XLEN
+
+  - project: QEMU
+    repo: "https://gitlab.com/qemu-project/qemu"
     title: "target/riscv: add RVTSO memory ordering for floating-point memory accesses"
     ref: "PATCH 1/5"
     url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04479.html"
     date: "2026-12-19"
     status: under-review
     type: Fix
-    summary: "为 RISC-V 浮点加载和存储指令补齐 Ztso 要求的内存屏障。在 RK3576 上运行 20 万次浮点访存 MP 测试，修复前观察到 98,502 次非法结果，修复后为 0 次。已获 Chao Liu 的 Reviewed-by。"
+    summary: "为 RISC-V 浮点加载和存储指令补齐 Ztso 要求的内存屏障。在 RK3576 上运行 20 万次浮点访存 MP 测试，修复前观察到 98,502 次非法结果，修复后为 0 次。修复获 Chao Liu 的 Reviewed-by，测试获 Daniel Henrique Barboza 的 Reviewed-by。"
     post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04482.html"
     post_title: "4/5 · Ztso 测试"
     tags:
@@ -41,7 +110,7 @@ contributions:
     date: "2026-12-19"
     status: under-review
     type: Fix
-    summary: "为 RVV 跨步访存、索引访存、首次故障加载和整寄存器访存补齐 Ztso 内存屏障。在 RK3576 上运行 20 万次整寄存器访存 MP 测试，非法结果从 87,566 次降至 0 次。已获 Daniel Henrique Barboza 的 Reviewed-by。"
+    summary: "为 RVV 跨步访存、索引访存、首次故障加载和整寄存器访存补齐 Ztso 内存屏障。在 RK3576 上运行 20 万次整寄存器访存 MP 测试，非法结果从 87,566 次降至 0 次。修复和测试均获 Daniel Henrique Barboza 的 Reviewed-by。"
     post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04482.html"
     post_title: "4/5 · Ztso 测试"
     tags:
@@ -58,7 +127,7 @@ contributions:
     date: "2026-12-19"
     status: under-review
     type: Fix
-    summary: "在 Zalasr 的 .aqrl 加载前补上 release 屏障，并将 .aq 和 .aqrl 加载后的屏障收窄到 acquire 所需的范围。在 RK3576 上各运行 100 万次 SB 和 MP 测试，修复后均未观察到非法结果。"
+    summary: "在 Zalasr 的 .aqrl 加载前补上 release 屏障，并将 .aq 和 .aqrl 加载后的屏障收窄到 acquire 所需的范围。在 RK3576 上各运行 100 万次 SB 和 MP 测试，修复后均未观察到非法结果。修复和测试均获 Daniel Henrique Barboza 的 Reviewed-by。"
     post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04483.html"
     post_title: "5/5 · Zalasr 测试"
     tags:
@@ -102,23 +171,6 @@ contributions:
 
   - project: QEMU
     repo: "https://gitlab.com/qemu-project/qemu"
-    title: "target/riscv: use gen_goto_tb for vsetvli"
-    ref: "PATCH v1 → v3 · next"
-    url: "https://www.mail-archive.com/qemu-devel@nongnu.org/msg1250475.html"
-    date: "2026-12-16"
-    status: merged
-    type: Perf
-    summary: "利用 vsetvli 的立即数 vtype，按 VL 是否等于 VLMAX 选择直接跳转槽位，减少后继 TB 的查找开销。Alistair Francis 已将 v3 收入 riscv-to-apply.next。Daniel Henrique Barboza 和 Chao Liu 均在邮件列表给出了 Reviewed-by。"
-    post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg03369.html"
-    post_title: "Chao Liu 的评审"
-    tags:
-      - RISC-V
-      - RVV
-      - TCG
-      - TB Linking
-
-  - project: QEMU
-    repo: "https://gitlab.com/qemu-project/qemu"
     title: "target/riscv: Use GVEC for vmadd.vv, vnmsub.vv, vmacc.vv and vnmsac.vv"
     ref: "PATCH 0/3"
     url: "https://lists.nongnu.org/archive/html/qemu-devel/2026-12/msg00861.html"
@@ -133,24 +185,6 @@ contributions:
       - RVV
       - TCG
       - GVEC
-
-  - project: Zephyr
-    repo: "https://github.com/zephyrproject-rtos/zephyr"
-    title: "soc: allwinner: t153: Add Cortex-A7 single-core support"
-    ref: "PR #127471"
-    url: "https://github.com/zephyrproject-rtos/zephyr/pull/127471"
-    date: "2026-11-28"
-    status: under-review
-    type: Feature
-    summary: "为 Allwinner T153 SoC 新增 Cortex-A7 单核支持与 luckfox_lume/t153/a7 开发板目标，涵盖 GICv2、ARM 架构定时器、ARMv7-A MMU/Cache（VBAR 异常向量重映射）及 UART0 串口控制台。"
-    post: ""
-    post_title: ""
-    tags:
-      - Zephyr
-      - ARM
-      - Cortex-A7
-      - Allwinner T153
-      - Luckfox Lume
 
   - project: QEMU
     repo: "https://gitlab.com/qemu-project/qemu"
@@ -186,23 +220,6 @@ contributions:
       - Allwinner T153
       - E907
       - Luckfox Lume
-
-  - project: QEMU
-    repo: "https://gitlab.com/qemu-project/qemu"
-    title: "target/riscv: Use gen_goto_tb() for vsetivli exits"
-    ref: "PATCH · next"
-    url: "https://lists.nongnu.org/archive/html/qemu-devel/2026-11/msg02123.html"
-    date: "2026-11-10"
-    status: merged
-    type: Perf
-    summary: "利用 vsetivli 立即数 AVL 与 vtype 确定后继 TB 翻译状态的特性，将退出路径由 lookup_and_goto_ptr() 改为 gen_goto_tb() 实现直接 TB 链接；已获 4 位审阅者 Reviewed-by 并由 Alistair Francis 合入 riscv-to-apply.next。"
-    post: ""
-    post_title: ""
-    tags:
-      - RISC-V
-      - RVV
-      - TCG
-      - TB Linking
 
 # 后续新增条目可参考以下模板：
 #  - project: QEMU
