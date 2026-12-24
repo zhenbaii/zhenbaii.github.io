@@ -16,17 +16,32 @@
 #   tags       : [选填] 技术关键词标签列表（如 [RISC-V, RVV, TCG]）
 
 contributions:
+  - project: Zephyr
+    repo: "https://github.com/zephyrproject-rtos/zephyr"
+    title: "arch: arm: cortex_a_r: fix the SYS stack stride for secondary CPUs"
+    ref: "PR #130714"
+    url: "https://github.com/zephyrproject-rtos/zephyr/pull/130714"
+    date: "2026-12-24"
+    status: submitted
+    type: Fix
+    summary: "ARM Cortex-A/R 启动从核时，改用 SYS 栈大小计算栈地址，避免误用 SVC 栈大小导致相邻 CPU 的栈重叠。在 QEMU 模拟的四核 Cortex-A7 上，修复前 10 次启动均触发 DATA ABORT，修复后 10 次均成功。"
+    tags:
+      - ARM
+      - Cortex-A7
+      - SMP
+      - QEMU
+
   - project: QEMU
     repo: "https://gitlab.com/qemu-project/qemu"
     title: "target/riscv: Use gen_goto_tb() for vsetivli exits"
-    ref: "PULL 02/91 · next"
+    ref: "PULL 02/91"
     url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04860.html"
     date: "2026-12-22"
     status: merged
     type: Perf
-    summary: "利用 vsetivli 的立即数 AVL 和 vtype 确定后继翻译块的状态，用 gen_goto_tb() 直接链接后继块，避免重复查表。补丁获 4 位审阅者的 Reviewed-by，已随 RISC-V PULL 提交，等待主线合入。"
-    post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04873.html"
-    post_title: "RISC-V PULL"
+    summary: "根据 vsetivli 的立即数 AVL 和 vtype 确定后继翻译块的状态，用 gen_goto_tb() 直接链接后继块。在执行 74 次 vsetivli 的循环测试中，后继块查表次数从 74 次降至 0 次。补丁获 4 位审阅者的 Reviewed-by，已合入 QEMU 主线。"
+    post: "https://gitlab.com/qemu-project/qemu/-/commit/67282440bfa9ebd4d27f7fba22ab5fc36e429c13"
+    post_title: "主线提交"
     tags:
       - RISC-V
       - RVV
@@ -36,14 +51,14 @@ contributions:
   - project: QEMU
     repo: "https://gitlab.com/qemu-project/qemu"
     title: "target/riscv: use gen_goto_tb for vsetvli"
-    ref: "PULL 76/91 · next"
+    ref: "PULL 76/91"
     url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04926.html"
     date: "2026-12-22"
     status: merged
     type: Perf
-    summary: "按 VL 是否等于 VLMAX 为 vsetvli 选择直接跳转槽位，减少后继翻译块的查找开销。v3 获 Daniel Henrique Barboza 和 Chao Liu 的 Reviewed-by，已随 RISC-V PULL 提交，等待主线合入。"
-    post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg03369.html"
-    post_title: "Chao Liu 的评审"
+    summary: "按 VL 是否等于 VLMAX 为 vsetvli 选择直接跳转槽位，减少后继翻译块的查找开销。vsetvli-chain 专项测试中，5 次运行的耗时中位数从 2.155 秒降至 0.493 秒。v3 获 Daniel Henrique Barboza 和 Chao Liu 的 Reviewed-by，已合入 QEMU 主线。"
+    post: "https://gitlab.com/qemu-project/qemu/-/commit/e26588ea4fbbf80c8e3ad5ce7528fab0fa310da8"
+    post_title: "主线提交"
     tags:
       - RISC-V
       - RVV
@@ -145,8 +160,8 @@ contributions:
     status: merged
     type: Maintenance
     summary: "成为 Zephyr Allwinner Platforms 协作者（Collaborator），参与全志平台的补丁评审和维护工作。"
-    post: ""
-    post_title: ""
+    post: "https://github.com/zephyrproject-rtos/zephyr/commit/aa629d473aa76a8aa62a347d5bd551269cbbd6f7"
+    post_title: "合入提交"
     tags:
       - Zephyr
       - Allwinner
@@ -212,14 +227,31 @@ contributions:
     status: merged
     type: Feature
     summary: "为 Zephyr RTOS 新增 Allwinner T153 SoC 的 XuanTie E907 RISC-V 核心（含 CLIC 与系统定时器）及 Luckfox Lume 开发板（luckfox_lume/t153/e907）的初始支持。"
-    post: ""
-    post_title: ""
+    post: "https://github.com/zephyrproject-rtos/zephyr/commit/1b12088b123044d8e816f88d92f97b7557f4f4a7"
+    post_title: "合入提交"
     tags:
       - Zephyr
       - RISC-V
       - Allwinner T153
       - E907
       - Luckfox Lume
+
+  - project: Zephyr
+    repo: "https://github.com/zephyrproject-rtos/zephyr"
+    title: "ipc: open-amp: retain the resource table with LTO"
+    ref: "PR #125469"
+    url: "https://github.com/zephyrproject-rtos/zephyr/pull/125469"
+    date: "2026-11-17"
+    status: merged
+    type: Fix
+    summary: "为 OpenAMP 资源表添加 __used 标记，防止编译器在启用链接时优化（LTO）后移除资源表。修复后，全志 T153 的 remoteproc 驱动可以正常加载固件并启动 E907。"
+    post: "https://github.com/zephyrproject-rtos/zephyr/commit/d76617107d4a38dda71907aaca8bb53219e1bf42"
+    post_title: "合入提交"
+    tags:
+      - OpenAMP
+      - LTO
+      - Allwinner T153
+      - E907
 
 # 后续新增条目可参考以下模板：
 #  - project: QEMU
