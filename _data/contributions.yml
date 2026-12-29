@@ -20,12 +20,14 @@ contributions:
   - project: QEMU
     repo: "https://gitlab.com/qemu-project/qemu"
     title: "tcg, target/riscv: Add gvec support for vector-scalar min/max"
-    ref: "PATCH 0/4"
+    ref: "PULL 03–05/36"
     url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg05604.html"
-    date: "2026-12-25"
+    date: "2026-12-29"
     status: under-review
     type: Perf
-    summary: "为 TCG 的 GVEC 层新增向量与标量的最小值、最大值运算，用于优化 RVV 的 vmin.vx、vminu.vx、vmax.vx 和 vmaxu.vx。VLEN 为 128 和 256 位时，微基准测试的中位加速比为 1.29× 至 2.38×。12 月 29 日，前三个 TCG 补丁均获 Richard Henderson 的 Reviewed-by。"
+    summary: "前三个 TCG 补丁均获 Richard Henderson 的 Reviewed-by，已从 tcg-next 进入 QEMU 的 staging 分支。第 4 个补丁用 GVEC 优化 RVV 的 vmin.vx、vminu.vx、vmax.vx 和 vmaxu.vx，仍待评审。在 VLEN 为 128 或 256 位的微基准中，各组加速比中位数为 1.29× 至 2.38×。"
+    post: "https://gitlab.com/qemu-project/qemu/-/commit/9e77297ebc3c0c8aeb1d29b3d8b57d846d6734e7"
+    post_title: "staging 合入提交"
     reviews:
       - patch: "1/4"
         url: "https://patchew.org/QEMU/20261225-feat-vmin-vmax-gvec-v1-0-55a147ed3dd2%40gmail.com/20261225-feat-vmin-vmax-gvec-v1-1-55a147ed3dd2%40gmail.com/#db1c6f75-f979-44cd-9f05-37ee3253a0b3@linaro.org"
