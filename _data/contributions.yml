@@ -13,9 +13,98 @@
 #   summary    : [选填] 一两句话说明问题背景、改动内容或收获
 #   post       : [选填] 关联的站内博文（支持填写 _posts 文件名不含 .md，如 "2026-11-17-riscv-zve32x-gvec"，也支持直接填站内路径或完整 URL）
 #   post_title : [选填] 关联博文按钮文案（留空则自动使用对应博文的标题，若未匹配到则显示 "相关文章"）
+#   reviews    : [选填] 系列补丁的评审回信列表，每项填写 patch（如 "1/4"）和 url
 #   tags       : [选填] 技术关键词标签列表（如 [RISC-V, RVV, TCG]）
 
 contributions:
+  - project: QEMU
+    repo: "https://gitlab.com/qemu-project/qemu"
+    title: "tcg, target/riscv: Add gvec support for vector-scalar min/max"
+    ref: "PATCH 0/4"
+    url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg05604.html"
+    date: "2026-12-25"
+    status: under-review
+    type: Perf
+    summary: "为 TCG 的 GVEC 层新增向量与标量的最小值、最大值运算，用于优化 RVV 的 vmin.vx、vminu.vx、vmax.vx 和 vmaxu.vx。VLEN 为 128 和 256 位时，微基准测试的中位加速比为 1.29× 至 2.38×。12 月 29 日，前三个 TCG 补丁均获 Richard Henderson 的 Reviewed-by。"
+    reviews:
+      - patch: "1/4"
+        url: "https://patchew.org/QEMU/20261225-feat-vmin-vmax-gvec-v1-0-55a147ed3dd2%40gmail.com/20261225-feat-vmin-vmax-gvec-v1-1-55a147ed3dd2%40gmail.com/#db1c6f75-f979-44cd-9f05-37ee3253a0b3@linaro.org"
+      - patch: "2/4"
+        url: "https://patchew.org/QEMU/20261225-feat-vmin-vmax-gvec-v1-0-55a147ed3dd2%40gmail.com/20261225-feat-vmin-vmax-gvec-v1-2-55a147ed3dd2%40gmail.com/#3e039e4f-f48c-42cb-9255-1993d0acfb0a@linaro.org"
+      - patch: "3/4"
+        url: "https://patchew.org/QEMU/20261225-feat-vmin-vmax-gvec-v1-0-55a147ed3dd2%40gmail.com/20261225-feat-vmin-vmax-gvec-v1-3-55a147ed3dd2%40gmail.com/#2b65fd9e-f0b7-47d0-ac50-1e26e1376798@linaro.org"
+    tags:
+      - RISC-V
+      - RVV
+      - TCG
+      - GVEC
+
+  - project: QEMU
+    repo: "https://gitlab.com/qemu-project/qemu"
+    title: "target/riscv: fix mstatus.FS dirty tracking across chained TBs"
+    ref: "PATCH RFC"
+    url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg05552.html"
+    date: "2026-12-25"
+    status: submitted
+    type: Fix
+    summary: "翻译块直接链接后，后继块可能误以为浮点状态已是 Dirty，导致写入浮点寄存器后漏设脏标记。RFC 提议用 FS_ENABLED 代替查找键中的完整 mstatus.FS 字段，并在每个翻译块首次写入浮点寄存器时标记 Dirty。"
+    tags:
+      - RISC-V
+      - TCG
+      - Floating Point
+      - TB Linking
+
+  - project: QEMU
+    repo: "https://gitlab.com/qemu-project/qemu"
+    title: "target/riscv: add RVTSO memory ordering for floating-point memory accesses"
+    ref: "PATCH v2 1/5"
+    url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg05483.html"
+    date: "2026-12-24"
+    status: under-review
+    type: Fix
+    summary: "为 RISC-V 浮点加载和存储指令补齐 Ztso 要求的内存屏障。在 RK3576 上运行 20 万次浮点访存 MP 测试，修复前观察到 98,502 次非法结果，修复后为 0 次。修复获 Chao Liu 的 Reviewed-by，测试获 Daniel Henrique Barboza 的 Reviewed-by。"
+    post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg05486.html"
+    post_title: "v2 4/5 · Ztso 测试"
+    tags:
+      - RISC-V
+      - TCG
+      - RVTSO
+      - Ztso
+
+  - project: QEMU
+    repo: "https://gitlab.com/qemu-project/qemu"
+    title: "target/riscv: add RVTSO memory ordering for vector memory accesses"
+    ref: "PATCH v2 2/5"
+    url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg05484.html"
+    date: "2026-12-24"
+    status: under-review
+    type: Fix
+    summary: "为 RVV 跨步访存、索引访存、首次故障加载和整寄存器访存补齐 Ztso 内存屏障。在 RK3576 上运行 20 万次整寄存器访存 MP 测试，非法结果从 87,566 次降至 0 次。修复和测试均获 Daniel Henrique Barboza 的 Reviewed-by。"
+    post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg05486.html"
+    post_title: "v2 4/5 · Ztso 测试"
+    tags:
+      - RISC-V
+      - RVV
+      - TCG
+      - RVTSO
+
+  - project: QEMU
+    repo: "https://gitlab.com/qemu-project/qemu"
+    title: "target/riscv: fix release ordering in Zalasr gen_load_acquire"
+    ref: "PATCH v2 3/5"
+    url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg05485.html"
+    date: "2026-12-24"
+    status: under-review
+    type: Fix
+    summary: "在 Zalasr 的 .aqrl 加载前补上 release 屏障，并将 .aq 和 .aqrl 加载后的屏障收窄到 acquire 所需的范围。在 RK3576 上各运行 100 万次 SB 和 MP 测试，修复后均未观察到非法结果。修复和测试均获 Daniel Henrique Barboza 的 Reviewed-by。"
+    post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg05487.html"
+    post_title: "v2 5/5 · Zalasr 测试"
+    tags:
+      - RISC-V
+      - TCG
+      - Zalasr
+      - Memory Ordering
+
   - project: Zephyr
     repo: "https://github.com/zephyrproject-rtos/zephyr"
     title: "arch: arm: cortex_a_r: fix the SYS stack stride for secondary CPUs"
@@ -99,57 +188,6 @@ contributions:
       - TCG
       - Bitmanip
       - XLEN
-
-  - project: QEMU
-    repo: "https://gitlab.com/qemu-project/qemu"
-    title: "target/riscv: add RVTSO memory ordering for floating-point memory accesses"
-    ref: "PATCH 1/5"
-    url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04479.html"
-    date: "2026-12-19"
-    status: under-review
-    type: Fix
-    summary: "为 RISC-V 浮点加载和存储指令补齐 Ztso 要求的内存屏障。在 RK3576 上运行 20 万次浮点访存 MP 测试，修复前观察到 98,502 次非法结果，修复后为 0 次。修复获 Chao Liu 的 Reviewed-by，测试获 Daniel Henrique Barboza 的 Reviewed-by。"
-    post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04482.html"
-    post_title: "4/5 · Ztso 测试"
-    tags:
-      - RISC-V
-      - TCG
-      - RVTSO
-      - Ztso
-
-  - project: QEMU
-    repo: "https://gitlab.com/qemu-project/qemu"
-    title: "target/riscv: add RVTSO memory ordering for vector memory accesses"
-    ref: "PATCH 2/5"
-    url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04480.html"
-    date: "2026-12-19"
-    status: under-review
-    type: Fix
-    summary: "为 RVV 跨步访存、索引访存、首次故障加载和整寄存器访存补齐 Ztso 内存屏障。在 RK3576 上运行 20 万次整寄存器访存 MP 测试，非法结果从 87,566 次降至 0 次。修复和测试均获 Daniel Henrique Barboza 的 Reviewed-by。"
-    post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04482.html"
-    post_title: "4/5 · Ztso 测试"
-    tags:
-      - RISC-V
-      - RVV
-      - TCG
-      - RVTSO
-
-  - project: QEMU
-    repo: "https://gitlab.com/qemu-project/qemu"
-    title: "target/riscv: fix release ordering in Zalasr gen_load_acquire"
-    ref: "PATCH 3/5"
-    url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04481.html"
-    date: "2026-12-19"
-    status: under-review
-    type: Fix
-    summary: "在 Zalasr 的 .aqrl 加载前补上 release 屏障，并将 .aq 和 .aqrl 加载后的屏障收窄到 acquire 所需的范围。在 RK3576 上各运行 100 万次 SB 和 MP 测试，修复后均未观察到非法结果。修复和测试均获 Daniel Henrique Barboza 的 Reviewed-by。"
-    post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg04483.html"
-    post_title: "5/5 · Zalasr 测试"
-    tags:
-      - RISC-V
-      - TCG
-      - Zalasr
-      - Memory Ordering
 
   - project: Zephyr
     repo: "https://github.com/zephyrproject-rtos/zephyr"

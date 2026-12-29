@@ -178,7 +178,7 @@ no-catalog: true
               {% if item.tags and item.tags.size > 0 %}
                 {% assign has_tags = true %}
               {% endif %}
-              {% if has_tags or item_url != "" or post_href != "" %}
+              {% if has_tags or item_url != "" or post_href != "" or item.reviews.size > 0 %}
               <div class="os-card-footer">
                 <div class="os-tags">
                   {% if has_tags %}
@@ -198,6 +198,11 @@ no-catalog: true
                       <i class="fa fa-file-text-o" aria-hidden="true"></i> {{ post_label | default: "相关文章" }}
                     </a>
                   {% endif %}
+                  {% for review in item.reviews %}
+                    <a class="os-link-btn" href="{{ review.url | escape }}" target="_blank" rel="noopener noreferrer">
+                      评审 {{ review.patch | escape }}
+                    </a>
+                  {% endfor %}
                 </div>
               </div>
               {% endif %}
