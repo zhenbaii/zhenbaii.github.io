@@ -19,15 +19,15 @@
 contributions:
   - project: QEMU
     repo: "https://gitlab.com/qemu-project/qemu"
-    title: "tcg, target/riscv: Add gvec support for vector-scalar min/max"
+    title: "tcg: Add gvec support for vector-scalar min/max"
     ref: "PULL 03–05/36"
     url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg05604.html"
-    date: "2026-12-29"
-    status: under-review
+    date: "2026-12-30"
+    status: merged
     type: Perf
-    summary: "前三个 TCG 补丁均获 Richard Henderson 的 Reviewed-by，已从 tcg-next 进入 QEMU 的 staging 分支。第 4 个补丁用 GVEC 优化 RVV 的 vmin.vx、vminu.vx、vmax.vx 和 vmaxu.vx，仍待评审。在 VLEN 为 128 或 256 位的微基准中，各组加速比中位数为 1.29× 至 2.38×。"
+    summary: "为 GVEC 增加向量与标量之间的最小值和最大值运算，支持有符号和无符号整数。系列中的前三个 TCG 补丁均获 Richard Henderson 的 Reviewed-by，已合入 QEMU 主线。"
     post: "https://gitlab.com/qemu-project/qemu/-/commit/9e77297ebc3c0c8aeb1d29b3d8b57d846d6734e7"
-    post_title: "staging 合入提交"
+    post_title: "主线合入提交"
     reviews:
       - patch: "1/4"
         url: "https://patchew.org/QEMU/20261225-feat-vmin-vmax-gvec-v1-0-55a147ed3dd2%40gmail.com/20261225-feat-vmin-vmax-gvec-v1-1-55a147ed3dd2%40gmail.com/#db1c6f75-f979-44cd-9f05-37ee3253a0b3@linaro.org"
@@ -36,10 +36,9 @@ contributions:
       - patch: "3/4"
         url: "https://patchew.org/QEMU/20261225-feat-vmin-vmax-gvec-v1-0-55a147ed3dd2%40gmail.com/20261225-feat-vmin-vmax-gvec-v1-3-55a147ed3dd2%40gmail.com/#2b65fd9e-f0b7-47d0-ac50-1e26e1376798@linaro.org"
     tags:
-      - RISC-V
-      - RVV
       - TCG
       - GVEC
+      - SIMD
 
   - project: QEMU
     repo: "https://gitlab.com/qemu-project/qemu"
@@ -47,14 +46,33 @@ contributions:
     ref: "PATCH RFC"
     url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg05552.html"
     date: "2026-12-25"
-    status: submitted
+    status: under-review
     type: Fix
-    summary: "翻译块直接链接后，后继块可能误以为浮点状态已是 Dirty，导致写入浮点寄存器后漏设脏标记。RFC 提议用 FS_ENABLED 代替查找键中的完整 mstatus.FS 字段，并在每个翻译块首次写入浮点寄存器时标记 Dirty。"
+    summary: "RFC 提议在翻译块查找键中用 FS_ENABLED 代替完整的 mstatus.FS 字段，并在每个块首次写入浮点寄存器时标记 Dirty，避免块间直连时漏标。12 月 30 日获 Daniel Henrique Barboza 的 Reviewed-by。"
+    post: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg06138.html"
+    post_title: "评审回信"
     tags:
       - RISC-V
       - TCG
       - Floating Point
       - TB Linking
+
+  - project: QEMU
+    repo: "https://gitlab.com/qemu-project/qemu"
+    title: "target/riscv: use gvec for RVV vmin.vx, vminu.vx, vmax.vx and vmaxu.vx"
+    ref: "PATCH 4/4"
+    url: "https://lists.gnu.org/archive/html/qemu-devel/2026-12/msg05608.html"
+    date: "2026-12-25"
+    status: submitted
+    type: Perf
+    summary: "使用已合入主线的 GVEC 接口优化四条 RVV 向量与标量 min/max 指令。在 VLEN 为 128 或 256 位的微基准中，各组加速比中位数为 1.29× 至 2.38×。这个系列的第 4 个补丁仍待评审。"
+    post: "https://patchew.org/QEMU/20261225-feat-vmin-vmax-gvec-v1-0-55a147ed3dd2%40gmail.com/"
+    post_title: "微基准结果"
+    tags:
+      - RISC-V
+      - RVV
+      - TCG
+      - GVEC
 
   - project: QEMU
     repo: "https://gitlab.com/qemu-project/qemu"
